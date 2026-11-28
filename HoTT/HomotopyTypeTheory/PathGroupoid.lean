@@ -1,4 +1,4 @@
-import HoTT.Path.Path
+import HoTT.TypeTheory.Path
 
 
 -- Types are higher groupoids

@@ -17,5 +17,3 @@ def ind_path {A : Type u}
   | prePath.refl => c x
 
 infix:50 (priority := high) " = " => Path
-
-#check (Path.refl_ 1)

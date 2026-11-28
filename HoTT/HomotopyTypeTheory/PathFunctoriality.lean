@@ -1,5 +1,5 @@
-import HoTT.Path.Path
-import HoTT.Path.PathGroupoid
+import HoTT.TypeTheory.Path
+import HoTT.HomotopyTypeTheory.PathGroupoid
 
 
 -- Functions are functors

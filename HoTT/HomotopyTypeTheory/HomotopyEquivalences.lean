@@ -1,5 +1,5 @@
-import HoTT.DataTypes.DataTypes
-import HoTT.Path.PathFibrations
+import HoTT.TypeTheory.DependentPair
+import HoTT.HomotopyTypeTheory.PathFibrations
 
 
 -- Homotopies are equivalences
@@ -46,19 +46,19 @@ def hom_naturality {f g: A -> B} (x y: A) (H: f ~ g) (p: x = y) :
 
 
 
-example {f: A -> A} {x: A} (H: f ~ id) :
+def hom_ap_commutative {f: A -> A} {x: A} (H: f ~ id) :
   H (f x) = f ⋆ H x
 := let naturality := hom_naturality (f x) x H (H x);
- let t := (λ y => H (f x) ▪ y) ⋆ (ap_id_idempotent (H x))
+ let step0 := (λ y => H (f x) ▪ y) ⋆ (ap_id_idempotent (H x))
  |>.symm.trans naturality;
- let t := (λ p => p ▪ (H x).symm) ⋆ t
+ let step1 := (λ p => p ▪ (H x).symm) ⋆ step0
  |>.symm.symm;
- let h := (path_trans_assoc).symm
- ▪ t
+ let step2 := (path_trans_assoc).symm
+ ▪ step1
  ▪ path_trans_assoc;
 
   (path_trans_p_psymm).symm
-  ▪ h
+  ▪ step2
   ▪ path_trans_p_psymm
 
 
@@ -223,7 +223,7 @@ def TEquiv.trans {A B C: Type u} {f: A ≃ B} {g: B ≃ C} : A ≃ C
       step.trans gqinv.proof_of_right_inv
     )
     proof_of_left_inv := (
-      let step : fqinv.inv ∘ gqinv.inv ∘ g.func ∘ f.func  ~  fqinv.inv ∘ f.func
+      let step : fqinv.inv ∘ (gqinv.inv ∘ g.func) ∘ f.func  ~  fqinv.inv ∘ f.func
       := λ x => fqinv.inv ⋆ gqinv.proof_of_left_inv (f.func x)
       step.trans fqinv.proof_of_left_inv
     )

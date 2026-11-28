@@ -1,5 +1,5 @@
-import HoTT.DataTypes.DataTypes
-import HoTT.Path.PathFunctoriality
+import HoTT.TypeTheory.DependentPair
+import HoTT.HomotopyTypeTheory.PathFunctoriality
 
 -- Type families are fibrations
 def transport  {P: A -> Type}  {x y: A} :  x = y -> P x -> P y

@@ -2,7 +2,7 @@ import HoTT.TypeTheory.DependentPair
 import HoTT.HomotopyTypeTheory.PathFunctoriality
 
 -- Type families are fibrations
-def transport  {P: A -> Type}  {x y: A} :  x = y -> P x -> P y
+def transport  {P: A -> Type u}  {x y: A} :  x = y -> P x -> P y
 := let C := λ x y _ => P x -> P y
   let c := λ _ => id
   ind_path C c x y

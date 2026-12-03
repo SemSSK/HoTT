@@ -1,4 +1,4 @@
-import HoTT.Path.Path
+import HoTT.TypeTheory.Path
 
 -- example {x y: A} (p q: Eq x y): Eq p q
 -- := rfl

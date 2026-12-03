@@ -1,15 +1,15 @@
 
 -- Dependent Pair
-inductive DepPair (X: Type) (P: X -> Type) : Type where
+inductive DepPair (X: Type u) (P: X -> Type v) where
 | intro: (x: X) -> (u:P x) -> DepPair X P
 
 
-def rec_depPair {X: Type} {P: X -> Type} :
+def rec_depPair {X: Type u} {P: X -> Type v} :
   ((x: X) -> (u:P x) -> Y) ->
   (DepPair X P) -> Y
 := λ g ⟨x,u⟩ => g x u
 
-def ind_depPair {X: Type} {P: X -> Type}
+def ind_depPair {X: Type u} {P: X -> Type v}
   (C: DepPair X P -> Type)
   (c: (x: X) -> (u:P x) -> C ⟨x,u⟩)
   (p: DepPair X P) :

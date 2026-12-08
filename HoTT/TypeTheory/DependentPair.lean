@@ -10,7 +10,7 @@ def rec_depPair {X: Type u} {P: X -> Type v} :
 := λ g ⟨x,u⟩ => g x u
 
 def ind_depPair {X: Type u} {P: X -> Type v}
-  (C: DepPair X P -> Type)
+  (C: DepPair X P -> Type w)
   (c: (x: X) -> (u:P x) -> C ⟨x,u⟩)
   (p: DepPair X P) :
   C p

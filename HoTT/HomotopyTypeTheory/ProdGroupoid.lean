@@ -44,7 +44,11 @@ def path_prod_iff_prod_path {x y: A×B}: IsEquiv (path_prod_is_prod_path (x:=x) 
 
 
 
-def transport_pair {Z: Type u} {A B: Z -> Type v} {z w: Z} {p: z=w}  {x: (A z)×(B z)}:
+def transport_pair {Z: Type u}
+  {A : Z -> Type v} {B: Z -> Type k}
+  {z w: Z}
+  {p: z=w}
+  {x: (A z)×(B z)} :
   transport (P:= λx => (A x)×(B x)) p x = (transport p x.fst, transport p x.snd)
 := let D := λ z _ p =>
     (x: (A z)×(B z)) ->

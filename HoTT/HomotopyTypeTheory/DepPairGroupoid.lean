@@ -2,7 +2,7 @@ import HoTT.HomotopyTypeTheory.HomotopyEquivalences
 
 
 private def f {P: A -> Type u} (w w': DepPair A P) (p: w = w') :
-DepPair (w.fst = w'.fst) (λ p => transport p w.snd = w'.snd)
+  DepPair (w.fst = w'.fst) (λ p => transport p w.snd = w'.snd)
 := let C := λ w w' p  => (transport (DepPair.fst ⋆ p) w.snd) = w'.snd
    let c := λ _ => Path.refl
    ⟨DepPair.fst ⋆ p, ind_path C c w w' p⟩
@@ -59,3 +59,43 @@ def depPair_path_iff_elem_path {P: A -> Type u} (w w': DepPair A P) :
     proof_of_left_inv := proof_of_left_inv w w'
   }
 }
+
+-- def transport_pair {Z: Type u}
+--   {A : Z -> Type v} {B: Z -> Type k}
+--   {z w: Z}
+--   {p: z=w}
+--   {x: (A z)×(B z)} :
+--   transport (P:= λx => (A x)×(B x)) p x = (transport p x.fst, transport p x.snd)
+
+
+
+def transport_depPair {A: Type u}
+  {P: A -> Type u_0}
+  {Q: DepPair A P -> Type u_1}
+  {x y: A}
+  {p: x = y}
+  {w: DepPair (P x) (Q ⟨x, .⟩)}
+  :
+  let u := w.fst;
+  let z := w.snd;
+  let v := transport p u;
+  let q := f_inv ⟨x,u⟩ ⟨y,v⟩ ⟨p, Path.refl⟩
+  transport (P := λ x => DepPair (P x) (Q ⟨x, .⟩)) p w
+  = ⟨
+      v,
+      transport q z
+    ⟩
+:= let C := λ x y p =>
+  let f := λ u => Q ⟨x, u⟩
+  (w: DepPair (P x) f) ->
+  let u := w.fst;
+  let z := w.snd;
+  let v := transport p u;
+  let q := f_inv ⟨x,u⟩ ⟨y,v⟩ ⟨p, Path.refl⟩
+  transport (P := λ x => DepPair (P x) (Q ⟨x, .⟩)) p w
+  = ⟨
+      v,
+      transport q z
+    ⟩
+  let c := λ _ _ => Path.refl
+  ind_path C c x y p w

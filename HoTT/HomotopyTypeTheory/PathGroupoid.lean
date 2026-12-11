@@ -3,7 +3,6 @@ import HoTT.TypeTheory.Path
 
 -- Types are higher groupoids
 
-
 def Path.symm {A: Type u} {a b: A} : a = b -> b = a
 := let C := λ x y _ => y = x;
    let c : ∀x, C x x Path.refl := λ _ => Path.refl;

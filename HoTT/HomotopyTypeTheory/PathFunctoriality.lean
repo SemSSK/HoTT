@@ -1,4 +1,3 @@
-import HoTT.TypeTheory.Path
 import HoTT.HomotopyTypeTheory.PathGroupoid
 
 

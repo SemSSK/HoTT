@@ -1,4 +1,3 @@
-import HoTT.TypeTheory.DependentPair
 import HoTT.HomotopyTypeTheory.PathFunctoriality
 
 -- Type families are fibrations
@@ -8,9 +7,9 @@ def transport  {P: A -> Type u}  {x y: A} :  x = y -> P x -> P y
   ind_path C c x y
 
 def lift_path {P: A -> Type} {x y: A} :
-  (p: x = y) -> (u : P x) -> (DepPair.intro x u) = ⟨y,transport p u⟩
+  (p: x = y) -> (u : P x) -> Sigma.mk x u = ⟨y,transport p u⟩
 := let C := λ x y p =>
-  (u: P x) -> (DepPair.intro x u) = ⟨y, transport p u⟩
+  (u: P x) -> Sigma.mk x u = ⟨y, transport p u⟩
  let c := λ _ _ => Path.refl
  ind_path C c x y
 

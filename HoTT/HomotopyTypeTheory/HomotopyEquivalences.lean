@@ -1,4 +1,3 @@
-import HoTT.TypeTheory.DependentPair
 import HoTT.HomotopyTypeTheory.PathFibrations
 
 

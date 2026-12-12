@@ -49,7 +49,8 @@ def transport_pair {Z: Type u}
   {z w: Z}
   {p: z=w}
   {x: (A z)×(B z)} :
-  transport (P:= λx => (A x)×(B x)) p x = (transport p x.fst, transport p x.snd)
+  let P z := A z × B z
+  transport (P := P) p x = (transport p x.fst, transport p x.snd)
 := let D := λ z _ p =>
     (x: (A z)×(B z)) ->
     transport (P:= λx => (A x)×(B x)) p x = (transport p x.fst, transport p x.snd)
@@ -57,8 +58,11 @@ def transport_pair {Z: Type u}
    ind_path D d z w p x
 
 
-def ap_pair {g: A -> A'} {h: B -> B'} (x y: A×B) (p1: x.fst = y.fst) (p2: x.snd = y.snd) :
-  (λ x => (g x.fst, h x.snd)) ⋆ prod_path_is_path_prod (p1,p2) = prod_path_is_path_prod (g⋆p1,h⋆p2)
+def ap_pair {g: A -> A'} {h: B -> B'}
+  (x y: A×B)
+  (p1: x.fst = y.fst) (p2: x.snd = y.snd) :
+  let f (x:A×B) := (g x.fst, h x.snd)
+  f ⋆ prod_path_is_path_prod (p1,p2) = prod_path_is_path_prod (g⋆p1,h⋆p2)
 :=
   let f := λ x => (g x.fst, h x.snd)
   match x, y with

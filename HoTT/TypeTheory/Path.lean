@@ -1,6 +1,8 @@
 private inductive prePath {A: Type u} : A -> A -> Type u
 | refl {a: A} : prePath a a
 
+
+
 def Path {A: Type u} : A -> A -> Type u := prePath
 def Path.refl {a: A} : Path a a := prePath.refl
 def Path.refl_ (a: A) : Path a a := prePath.refl (a:=a)

@@ -40,7 +40,7 @@ end hom
 def hom_naturality {f g: A -> B} (x y: A) (H: f ~ g) (p: x = y) :
   (H x) ▪ (g ⋆ p) = (f ⋆ p) ▪ (H y)
 := let C := λ x y p => (H x) ▪ (g ⋆ p) = (f ⋆ p) ▪ (H y)
-   let c := λ _ => trans_refl_right
+   let c := λ _ => Path.trans_refl_right
    ind_path C c x y p
 
 
@@ -52,13 +52,13 @@ def hom_ap_commutative {f: A -> A} {x: A} (H: f ~ id) :
  |>.symm.trans naturality;
  let step1 := (λ p => p ▪ (H x).symm) ⋆ step0
  |>.symm.symm;
- let step2 := (path_trans_assoc).symm
+ let step2 := (Path.trans_assoc).symm
  ▪ step1
- ▪ path_trans_assoc;
+ ▪ Path.trans_assoc;
 
-  (path_trans_p_psymm).symm
+  (Path.trans_p_psymm).symm
   ▪ step2
-  ▪ path_trans_p_psymm
+  ▪ Path.trans_p_psymm
 
 
 structure QInv (f: A -> B) where
@@ -87,17 +87,17 @@ def QInv.symm {f:A -> B} {qinv: QInv f} : QInv qinv.inv
 example (x y z: A) (p: x = y) : QInv (p ▪ . : (y = z) -> (x = z))
 := QInv.mk (p.symm ▪ .)
   ( λ x =>
-    let t : p ▪ p.symm = Path.refl := path_transitivity_left_inverse
+    let t : p ▪ p.symm = Path.refl := Path.transitivity_left_inverse
     let t0 : p ▪ p.symm ▪ x = x :=
-      path_trans_assoc.symm ▪
+      Path.trans_assoc.symm ▪
       (λ p => p ▪ x) ⋆ t;
     t0
   )
   (
     λ x =>
-    let t : p.symm ▪ p = Path.refl := path_transitivity_right_inverse
+    let t : p.symm ▪ p = Path.refl := Path.transitivity_right_inverse
     let t0 : p.symm ▪ p ▪ x = x :=
-      path_trans_assoc.symm ▪
+      Path.trans_assoc.symm ▪
       (λ p => p ▪ x) ⋆ t;
     t0
   )
@@ -107,19 +107,19 @@ example (x y z: A) (p: x = y) : QInv (. ▪ p : (z = x) -> (z = y))
 := QInv.mk (. ▪ p.symm)
   (
     λ x =>
-    let t : p.symm ▪ p = Path.refl := path_transitivity_right_inverse
+    let t : p.symm ▪ p = Path.refl := Path.transitivity_right_inverse
     let t0 : x ▪ p.symm ▪ p = x :=
     (λ p => x ▪ p) ⋆ t
-    |>.trans path_transitivity_right_identity.symm;
-    path_trans_assoc ▪ t0
+    |>.trans Path.transitivity_right_identity.symm;
+    Path.trans_assoc ▪ t0
   )
   (
      λ x =>
-    let t : p ▪ p.symm = Path.refl := path_transitivity_left_inverse
+    let t : p ▪ p.symm = Path.refl := Path.transitivity_left_inverse
     let t0 : x ▪ p ▪ p.symm  = x :=
     (λ p => x ▪ p) ⋆ t
-    |>.trans path_transitivity_right_identity.symm;
-    path_trans_assoc ▪ t0
+    |>.trans Path.transitivity_right_identity.symm;
+    Path.trans_assoc ▪ t0
   )
 
 
@@ -129,12 +129,12 @@ example (x y: A) (p: x = y) (P: A -> Type) : QInv (transport (P:=P) p)
 := QInv.mk (transport (P:=P) p.symm)
   (λ u =>
     let t0: transport (p.symm ▪ p) u = u :=
-      (λ p => transport p u) ⋆ path_transitivity_right_inverse
+      (λ p => transport p u) ⋆ Path.transitivity_right_inverse
     transport_dist_on_path_trans ▪ t0
   )
   (λ u =>
     let t0: transport (p ▪ p.symm) u = u :=
-      (λ p => transport p u) ⋆ path_transitivity_left_inverse
+      (λ p => transport p u) ⋆ Path.transitivity_left_inverse
     transport_dist_on_path_trans ▪ t0
   )
 
@@ -176,58 +176,3 @@ def IsEquiv.into_QInv {f: A -> B} (isequiv: IsEquiv f): QInv f
     step1.symm.trans step0
   )
 }
-
-
-structure TEquiv (A B: Type u) where
-  func: A -> B
-  proof_of_equiv: IsEquiv func
-
-
-infix:50 " ≃ " => TEquiv
-
-
-
-def TEquiv.refl {A: Type u} : A ≃ A
-:= {
-  func := id
-  proof_of_equiv := {
-    right_inv := id
-    proof_of_right_inv := (Path.refl_ .)
-    left_inv := id
-    proof_of_left_inv := (Path.refl_ .)
-  }
-}
-
-def TEquiv.symm {A B: Type u} {f: A ≃ B} : B ≃ A
-:=
-  let qinv :=  f.proof_of_equiv.into_QInv
-  {
-    func := qinv.inv
-    proof_of_equiv := qinv.symm.into_IsEquiv
-  }
-
-
-
-def TEquiv.trans {A B C: Type u} {f: A ≃ B} {g: B ≃ C} : A ≃ C
-:=
-  let fqinv := f.proof_of_equiv.into_QInv
-  let gqinv := g.proof_of_equiv.into_QInv
-  let func :=  g.func ∘ f.func
-  let proof_of_qinv : QInv func
-  := {
-    inv := fqinv.inv ∘ gqinv.inv
-    proof_of_right_inv := (
-      let step : g.func ∘ (f.func ∘ fqinv.inv) ∘ gqinv.inv ~ g.func ∘ gqinv.inv
-      := λ x => g.func ⋆ fqinv.proof_of_right_inv (gqinv.inv x)
-      step.trans gqinv.proof_of_right_inv
-    )
-    proof_of_left_inv := (
-      let step : fqinv.inv ∘ (gqinv.inv ∘ g.func) ∘ f.func  ~  fqinv.inv ∘ f.func
-      := λ x => fqinv.inv ⋆ gqinv.proof_of_left_inv (f.func x)
-      step.trans fqinv.proof_of_left_inv
-    )
-  }
-  {
-    func := func
-    proof_of_equiv := proof_of_qinv.into_IsEquiv
-  }

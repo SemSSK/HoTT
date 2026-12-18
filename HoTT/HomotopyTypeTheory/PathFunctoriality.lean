@@ -40,3 +40,28 @@ def ap_id_idempotent {x y : A}:
 := let C := λ _ _ p => id ⋆ p = p
   let c := λ _ => Path.refl
   ind_path C c x y
+
+
+def Path.trans_symm {x y z: A} {p: x=y} {q:y=z} {r:x=z} {ℙ : p ▪ q = r}
+: p = r ▪ q.symm
+:= let step0 : (p ▪ q) ▪ q.symm = r ▪ q.symm := (. ▪ q.symm) ⋆ ℙ
+   let step1 : (p ▪ q) ▪ q.symm = p :=
+    Path.trans_assoc ▪ Path.trans_p_psymm
+  step1.symm ▪ step0
+
+
+
+def Path.mac_lane_associativity_pentagon {a b c d e: A}
+{p: a=b} {q: b=c} {r: c=d} {s:d=e} :
+  ((p ▪ q) ▪ r) ▪ s = (p ▪ q) ▪ (r ▪ s)
+  × (p ▪ q) ▪ (r ▪ s) = p ▪ q ▪ r ▪ s
+  × p ▪ q ▪ r ▪ s = p ▪ ((q ▪ r) ▪ s)
+  × p ▪ ((q ▪ r) ▪ s) = (p ▪ (q ▪ r)) ▪ s
+  × (p ▪ (q ▪ r)) ▪ s = ((p ▪ q) ▪ r) ▪ s
+:= (
+  Path.trans_assoc,
+  Path.trans_assoc,
+  (p ▪ .) ⋆ Path.trans_assoc.symm,
+  Path.trans_assoc.symm,
+  (. ▪ s) ⋆ Path.trans_assoc.symm,
+)

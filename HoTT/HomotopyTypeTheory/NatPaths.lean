@@ -1,4 +1,4 @@
-import HoTT.HomotopyTypeTheory.PathFibrations
+import HoTT.HomotopyTypeTheory.TypeEquivalences
 
 def Nat.zero_add_right_path {m: Nat} : m + 0 = m
 := Path.refl

@@ -21,6 +21,8 @@ namespace hom
   := λ homfg homgh x =>
     homfg x ▪ (homgh x)
 
+  infixr:80 " ▹ " => trans
+
   -- helpers
   def composition_assoc {A B C D: Type u} {f:A -> B} {g: B -> C} {h: C -> D} :
     h ∘ g ∘ f ~ (h ∘ g) ∘ f
@@ -154,25 +156,35 @@ def QInv.into_IsEquiv {f: A -> B} (qinv: QInv f): IsEquiv f
 }
 
 
+
+-- id ~ h ∘ f
+--    ~ h ∘ id ∘ f
+--    ~ h ∘ (f ∘ g) ∘ f
+--    ~ (h ∘ f) ∘ g ∘ f
+--    ~ g ∘ f
+
 def IsEquiv.into_QInv {f: A -> B} (isequiv: IsEquiv f): QInv f
 := {
   inv := isequiv.right_inv
   proof_of_right_inv := isequiv.proof_of_right_inv
   proof_of_left_inv := (
-    let step0 : (isequiv.left_inv ∘ (f ∘ isequiv.right_inv) ∘ f) ~ id
-    := λ x => (
-      let step0 : isequiv.left_inv ∘ (f ∘ isequiv.right_inv) ∘ f ~ isequiv.left_inv ∘ (id) ∘ f
-      := λ x =>  isequiv.left_inv ⋆ (isequiv.proof_of_right_inv (f x))
-      let step1 : isequiv.left_inv ∘ (id) ∘ f ~ id
-      := λ x => isequiv.proof_of_left_inv x
-      step0.trans step1 x
-    )
-    let step1 : (isequiv.left_inv ∘ (f ∘ isequiv.right_inv) ∘ f) ~ isequiv.right_inv ∘ f
-    := λ x => (
-      let step1 : (isequiv.left_inv ∘ f) ∘ isequiv.right_inv ~ isequiv.right_inv
-      := λ x => isequiv.proof_of_left_inv (isequiv.right_inv x);
-      (step1) (f x)
-    )
-    step1.symm.trans step0
+
+    let g : B -> A := isequiv.right_inv
+    let h : B -> A := isequiv.left_inv
+
+    let step0 : g ∘ f ~ (h ∘ f) ∘ g ∘ f
+      := λ a => isequiv.proof_of_left_inv.symm (g (f a))
+
+    let step1 : (h ∘ f) ∘ g ∘ f ~ h ∘ (f ∘ g) ∘ f
+      := hom.composition_assoc
+
+    let step2 : h ∘ (f ∘ g) ∘ f ~ h ∘ f
+      := λ a => (λ f => h f) ⋆ (isequiv.proof_of_right_inv (f a))
+
+    let step3 : h ∘ f ~ id
+      := isequiv.proof_of_left_inv
+
+
+    step0 ▹ step1 ▹ step2 ▹ step3
   )
 }

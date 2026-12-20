@@ -43,7 +43,7 @@ def hom_naturality {f g: A -> B} (x y: A) (H: f ~ g) (p: x = y) :
   (H x) ▪ (g ⋆ p) = (f ⋆ p) ▪ (H y)
 := let C := λ x y p => (H x) ▪ (g ⋆ p) = (f ⋆ p) ▪ (H y)
    let c := λ _ => Path.trans_refl_right
-   ind_path C c x y p
+   ind_path C c p
 
 
 

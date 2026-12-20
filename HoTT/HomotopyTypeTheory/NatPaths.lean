@@ -35,17 +35,17 @@ def Nat.add_comm_path {n m: Nat}: n + m = m + n
 def Nat.add_const_right_path {n m c: Nat} : n = m -> n + c = m + c
 := let C := λ n m _ => n + c = m + c
    let c := λ _ => Path.refl
-   ind_path C c n m
+   ind_path C c
 
 def Nat.add_const_left_path {n m c: Nat} (p: n = m) : c + n = c + m
 := let C := λ n m _ => c + n = c + m
    let c := λ _ => Path.refl
-   ind_path C c n m p
+   ind_path C c p
 
 def Nat.path_add_conc {n m l k: Nat} (p: n = m) (q: l = k) : n + l = m + k
 := let C := λ n m _ =>  l = k -> n + l = m + k
   let c := λ _ q => add_const_left_path (p:=q)
-  ind_path C c n m p q
+  ind_path C c p q
 
 
 def Nat.mul_zero_right_path {n: Nat}: n * 0 = 0

@@ -12,7 +12,7 @@ def Path.refl_ (a: A) : Path a a := prePath.refl (a:=a)
 def ind_path {A : Type u}
             (C: ∀x y, (p : Path x y) -> Sort v)
             (c:∀x, C x x Path.refl)
-            (x y : A)
+            {x y : A}
             (p : Path x y) :
             C x y p
 := match p with

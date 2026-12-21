@@ -9,11 +9,13 @@ def Path.refl_ (a: A) : Path a a := prePath.refl (a:=a)
 
 def ind_path {A : Type u}
             (C: ∀x y, (p : Path x y) -> Type v)
-            (c:∀x, C x x Path.refl)
+            (c:∀x, C x x prePath.refl)
             {x y : A}
             (p : Path x y) :
             C x y p
 := match p with
   | prePath.refl => c x
+
+
 
 infix:50 (priority := high) " = " => Path

@@ -2,7 +2,7 @@
 
 Working through the HoTT book in Lean4
 
-the tl;dr idea is to use a custom `Path` type instead of leans `Eq` type since lean treats it as Prop and apply proof irrelevance. The `Path` type being a Type allows me to have proof relevant for example : 
+the tl;dr idea is to use a custom `Path` type instead of leans `Eq` type since lean treats it as Prop and apply proof irrelevance. The `Path` type being a Type allows me to have proof relevant for example (provided you don't use any Prop or tactic in your code) : 
 
 ```lean
 -- This is accepted 

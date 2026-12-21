@@ -12,7 +12,17 @@ example {x y: A} (p q: Eq x y): Eq p q
 -- This is unprovable and is not accepted 
 example {x y: A} (p q: Path x y) : Path p q
 := Path.refl
+
+-- if we used tactics we could do this 
+example {x y: A} (p q: Path x y) : Path p q
+:= by
+    cases p 
+    cases q
+    exact Path.refl
+-- and it would be accepted making the whole thing quiet silly 
 ```
+
+
 
 haven't thought of higher inductive types and other issues i might face 
 

@@ -1,19 +1,15 @@
 { pkgs, lib, config, inputs, ... }:
-let
-  l-agda = pkgs.agda.withPackages (p: [
-    p.cubical
-  ]);
-in
 {
   # https://devenv.sh/basics/
   env.GREET = "devenv";
 
   # https://devenv.sh/packages/
-  packages = [ pkgs.git pkgs.zed-editor l-agda];
+  packages = [ pkgs.git pkgs.zed-editor];
 
   # https://devenv.sh/languages/
   # languages.rust.enable = true;
   languages.lean4.enable = true;
+
 
   # https://devenv.sh/processes/
   # processes.dev.exec = "${lib.getExe pkgs.watchexec} -n -- ls -la";

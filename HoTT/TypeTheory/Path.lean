@@ -5,8 +5,7 @@ def Path {A: Type u} : A -> A -> Type u := prePath
 
 def Path.refl {a: A} : Path a a := prePath.refl
 
-def Path.refl_ (a: A) : Path a a := prePath.refl (a:=a)
-
+macro:max x:term ".refl" : term => `(Path.refl (a:=$x))
 
 
 def ind_path {A : Type u}
@@ -15,9 +14,7 @@ def ind_path {A : Type u}
             {x y : A}
             (p : Path x y) :
             C x y p
-:= match p with
-  | prePath.refl => c x
-
+:= @prePath.casesOn  A x (fun b (q : prePath x b) => C x b q) y p (c x)
 
 
 infix:50 (priority := high) " = " => Path

@@ -4,11 +4,12 @@
   env.GREET = "devenv";
 
   # https://devenv.sh/packages/
-  packages = [ pkgs.git pkgs.zed-editor];
+  packages = [ pkgs.git pkgs.zed-editor pkgs.vscodium];
 
   # https://devenv.sh/languages/
   # languages.rust.enable = true;
   languages.lean4.enable = true;
+  
 
 
   # https://devenv.sh/processes/

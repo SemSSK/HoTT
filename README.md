@@ -2,7 +2,7 @@
 
 Working through the HoTT book in Lean4
 
-the tl;dr idea is to use a custom `Path` type instead of leans `Eq` type since lean treats it as Prop and apply proof irrelevance. The `Path` type being a Type allows me to have proof relevant for example (provided you don't use any Prop or tactic in your code) : 
+the tl;dr idea is to use a custom `Path` type instead of leans `Eq` type since lean treats it as Prop and apply proof irrelevance. The `Path` type being a Type allows me to have proof relevant for example (provided you don't use any Prop or tactic in your code and that you don't pattern match on a path terms which can prove K theorem ) : 
 
 ```lean
 -- This is accepted 
@@ -20,6 +20,12 @@ example {x y: A} (p q: Path x y) : Path p q
     cases q
     exact Path.refl
 -- and it would be accepted making the whole thing quiet silly 
+
+-- and this also works unfortunately 
+def K {A : Type} {x : A} (p : Path x x) : Path p Path.refl :=
+  match p with
+  | .refl => Path.refl
+
 ```
 
 

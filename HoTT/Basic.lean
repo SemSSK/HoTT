@@ -3,5 +3,6 @@ import HoTT.TypeTheory.Path
 -- example {x y: A} (p q: Eq x y): Eq p q
 -- := rfl
 
--- example {x y: A} (p q: Path x y) : Path p q
--- := Path.refl
+-- def K {A : Type} {x : A} (p : Path x x) : Path p Path.refl :=
+--   match p with
+--   | .refl => Path.refl

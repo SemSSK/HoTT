@@ -5,7 +5,7 @@ def Path {A: Type u} : A -> A -> Type u := prePath
 
 def Path.refl {a: A} : Path a a := prePath.refl
 
-macro:max x:term ".refl" : term => `(Path.refl (a:=$x))
+def Path.refl_ (a: A) : Path a a := prePath.refl
 
 
 def ind_path {A : Type u}

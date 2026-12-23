@@ -14,7 +14,7 @@ def lift_path {P: A -> Type} {x y: A} :
  ind_path C c
 
 
-def apd {P: A -> Type} {x y : A} (f: ∀ a, P a):
+def apd {P: A -> Type u} {x y : A} (f: ∀ a, P a):
   (p: x = y) -> (transport p (f x)) = (f y)
 :=  let C := λ x y p => (transport p (f x)) = (f y);
     let c := λ _ => Path.refl;

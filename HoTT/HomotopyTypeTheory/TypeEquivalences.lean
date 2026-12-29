@@ -121,13 +121,13 @@ def Sum.assoc_equiv: ((A ⊕ B) ⊕ C) ≃ (A ⊕ (B ⊕ C))
       | .inr (.inl b) => .inl (.inr b)
       | .inr (.inr c) => .inr c
      proof_of_right_inv
-      | .inl _ => .refl
-      | .inr (.inl _) => .refl
-      | .inr (.inr _) => .refl
+      | .inl _ => Path.refl
+      | .inr (.inl _) => Path.refl
+      | .inr (.inr _) => Path.refl
      proof_of_left_inv
-      | .inr _ =>  .refl
-      | .inl (.inr _) => .refl
-      | .inl (.inl _) => .refl
+      | .inr _ => Path.refl
+      | .inl (.inr _) => Path.refl
+      | .inl (.inl _) => Path.refl
    }
 
    {
@@ -227,11 +227,11 @@ def prod_sum_dist_equiv : (A × (B ⊕ C)) ≃ ((A×B) ⊕ (A×C))
         | .inl (a,b) => (a, .inl b)
         | .inr (a,c) => (a, .inr c)
       proof_of_right_inv
-        | .inl (_,_) => .refl
-        | .inr (_,_) => .refl
+        | .inl (_,_) => Path.refl
+        | .inr (_,_) => Path.refl
       proof_of_left_inv
-        | (_, .inl _) => .refl
-        | (_, .inr _) => .refl
+        | (_, .inl _) => Path.refl
+        | (_, .inr _) => Path.refl
     }
    {
     func := f
@@ -248,11 +248,11 @@ def sum_prod_dist : ((B ⊕ C) × A) ≃ ((B×A) ⊕ (C×A))
         | .inl (b,a) => (.inl b,a)
         | .inr (c,a) => (.inr c,a)
       proof_of_right_inv
-        | .inl (_,_) => .refl
-        | .inr (_,_) => .refl
+        | .inl (_,_) => Path.refl
+        | .inr (_,_) => Path.refl
       proof_of_left_inv
-        | (.inl _, _) => .refl
-        | (.inr _, _) => .refl
+        | (.inl _, _) => Path.refl
+        | (.inr _, _) => Path.refl
     }
    {
     func := f

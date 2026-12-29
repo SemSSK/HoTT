@@ -12,7 +12,7 @@ def ap (f: A -> B) : (x = y) -> f x = f y
 infixr:80 " ⋆ " => ap
 
 
-def ap_dist_on_path_trans {f: A -> B} {x y z : A} :
+def ap_dist_on_path_trans (f: A -> B) {x y z : A} :
   (p: x = y) -> (q: y = z) ->
   f ⋆ (p ▪ q) = (f ⋆ p) ▪ f ⋆ q
 := let C := λ _ y p => (q: y = z) ->

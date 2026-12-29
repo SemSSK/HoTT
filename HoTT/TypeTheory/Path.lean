@@ -13,7 +13,7 @@ def Path.refl_ (a: A) : Path a a := prePath.refl
 @[elab_as_elim]
 def ind_path {A : Type u}
             (C: ∀x y, (p : Path x y) -> Type v)
-            (c:∀x, C x x prePath.refl)
+            (c:∀x, C x x Path.refl)
             {x y : A}
             (p : Path x y) :
             C x y p
@@ -25,7 +25,7 @@ def Path.induction {A : Type u}
             {C: ∀x y, (p : Path x y) -> Type v}
             {x y : A}
             (p : Path x y)
-            (c:∀x, C x x prePath.refl):
+            (c:∀x, C x x Path.refl):
             C x y p
 := ind_path C c p
 

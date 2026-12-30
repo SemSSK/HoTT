@@ -18,6 +18,10 @@ namespace SigmaPath
       (Sigma.mk x) ⋆ q
     ) u v q
 
+  def intro₂ {P: A -> Type u0} {a b: A} {u: P a} {v: P b} :
+   (p: a = b) -> (transport p u = v) -> Sigma.mk a u = ⟨b,v⟩
+  | p, q => intro ⟨p, q⟩
+
   private def intro_elim_path_id {P: A -> Type u0}
     {x y: (a:A) × P a}
     (p: x = y):
@@ -75,6 +79,28 @@ namespace SigmaPath
         q.induction fun _ => .refl
       ) q
 
+  -- def map_into_naturality
+  --   {A B: Z -> Type u}
+  --   {z w: Z}
+  --   {p: z = w}
+  --   {x: A z × B z}:
+  --   let AxB := λ x => A x × B x
+  --   transport (P:=AxB) p x = (transport p x.fst, transport p x.snd)
+
+
+-- transport (P := f) p u = ⟨transport p u₁, r⟩
+  def map_into_naturality
+    {P: A -> Type u}
+    {Q: (x: A) × P x -> Type v}
+    {x y: A}
+    (p: x = y)
+    (u:  (v: P x) × Q ⟨x,v⟩ ) :
+    let f x :=  (v: P x) × Q ⟨x,v⟩
+    let ⟨u₁, u₂⟩ := u
+    let r :  Q ⟨y, (transport p u₁)⟩
+     := transport (intro₂ p .refl) u₂
+    transport (P := f) p u = ⟨transport p u₁, r⟩
+  := p.induction (fun _ _ => .refl) u
 
 
 end SigmaPath

@@ -42,6 +42,12 @@ namespace ProdPath
     proof_of_left_inv := elim_intro_path_id
   }
 
+  example {a0 a1: A} {b0 b1: B} :
+    ((a0=a1) × (b0=b1)) ≃ ((a0, b0) = (a1, b1))
+  := {
+    func := intro
+    proof_of_equiv := equiv
+  }
 
   def refl {x: A × B} :
     (Path.refl_ x) = intro (Path.refl (a:=x.fst), Path.refl (a:=x.snd))
@@ -90,7 +96,7 @@ namespace ProdPath
   := p.induction (λ _ _ => .refl) x
 
 
-  example {g: A -> A'} {h: B -> B'} {x y: A × B}
+  def ap_naturality {g: A -> A'} {h: B -> B'} {x y: A × B}
     (p: x.fst = y.fst) (q: x.snd = y.snd) :
     let f := λ (a,b) => (g a, h b)
     f ⋆ intro (p,q) = intro (g ⋆ p, h ⋆ q)
@@ -101,7 +107,7 @@ namespace ProdPath
 
   -- esotheric nonsense
 
-  def apd_prod
+  def apd_naturality
     {A': A -> Type u0} {B': B -> Type u1}
     {g: ∀ a, A' a} {h: ∀ b, B' b}
     {a0 a1: A}
@@ -111,9 +117,7 @@ namespace ProdPath
   := intro (apd g p, apd h q)
 
 
-
-
-  def transport_path_prod
+  def transport_naturality
     {A': A -> Type u0} {B': B -> Type u1}
     {g: ∀ a, A' a} {h: ∀ b, B' b}
     {a1 a2: A} {b1 b2: B}
@@ -125,6 +129,8 @@ namespace ProdPath
     transport pq (f (a1,b1)) = (transport p (g a1), transport q (h b1))
   := p.induction λ _ =>
       q.induction λ _ => .refl
+
+
 
   def path_prod_thingy
     {A': A -> Type u0} {B': B -> Type u1}
@@ -139,7 +145,7 @@ namespace ProdPath
     let f : ∀ x: A × B,  P x := λ (a,b) => (g a, h b)
 
     let r :  (transport p (g a1), transport q (h b1)) = (g a2, h b2)
-      := apd_prod
+      := apd_naturality
 
     let s : transport (pq) (f (a1,b1)) = f (a2, b2)
       := apd f (pq)
@@ -147,7 +153,7 @@ namespace ProdPath
 
     let t :
       transport (pq) (f (a1,b1)) = (transport p (g a1), transport q (h b1))
-      := transport_path_prod p q
+      := transport_naturality p q
 
     s = t ▪ r
   :=

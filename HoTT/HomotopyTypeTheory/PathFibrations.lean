@@ -21,15 +21,16 @@ def apd {P: A -> Type u} {x y : A} (f: ∀ a, P a):
     ind_path C c
 
 
-def constant_P (A B : Type) : A -> Type := fun _ => B
+def constant_P (A: Type u) (B: Type v) : A -> Type v := fun _ => B
 
-def transportconst {A B: Type} {x y: A} :
+def transportconst {x y: A} :
   (p: x = y) -> (b: constant_P A B x) -> (transport p b) = b
 :=
   let C : ∀ x y: A, (p: x = y) -> Type :=
     λ x (_: A) p => (b: constant_P A B x) -> (transport p b) = b;
   let c := λ _ _ => Path.refl;
   ind_path C c
+
 
 -- lemma 2.3.8
 example {f: A -> B} {x y: A} :

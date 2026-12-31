@@ -96,7 +96,7 @@ namespace ProdPath
   := p.induction (λ _ _ => .refl) x
 
 
-  def ap_naturality {g: A -> A'} {h: B -> B'} {x y: A × B}
+  def ap_functoriality {g: A -> A'} {h: B -> B'} {x y: A × B}
     (p: x.fst = y.fst) (q: x.snd = y.snd) :
     let f := λ (a,b) => (g a, h b)
     f ⋆ intro (p,q) = intro (g ⋆ p, h ⋆ q)
@@ -159,5 +159,6 @@ namespace ProdPath
   :=
     p.induction λ _ =>
       q.induction λ _ => .refl
+
 
 end ProdPath

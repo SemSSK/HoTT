@@ -21,6 +21,4 @@ def equiv {x y: Unit} : (x=y) ≃ Unit
     }
   }
 
-
-
 end UnitPath

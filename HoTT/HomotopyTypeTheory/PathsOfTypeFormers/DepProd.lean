@@ -79,6 +79,8 @@ namespace SigmaPath
         q.induction fun _ => .refl
       ) q
 
+
+
   def map_into_naturality
     {P: A -> Type u}
     {Q: (x: A) × P x -> Type v}
@@ -91,6 +93,31 @@ namespace SigmaPath
      := transport (intro₂ p .refl) u₂
     transport (P := f) p u = ⟨transport p u₁, r⟩
   := p.induction (fun _ _ => .refl) u
+
+
+  -- {g: A -> A'} {h: B -> B'} {x y: A × B}
+  --   (p: x.fst = y.fst) (q: x.snd = y.snd) :
+  --   let f := λ (a,b) => (g a, h b)
+  --   f ⋆ intro (p,q) = intro (g ⋆ p, h ⋆ q)
+
+  example
+    {P: A -> Type u₀}
+    {Q: A' -> Type u₁}
+    {g: A -> A'} {h: (x:A) -> P x -> Q (g x)}
+    {a₁ a₂: A} {u₁: P a₁} {u₂: P a₂}
+    (p: a₁ = a₂) (q: transport p u₁ = u₂) :
+
+    let f : (x:A) × (P x) -> (x':A') × Q x'
+      := fun ⟨x, u⟩ => ⟨g x, h x u⟩
+
+    let r : transport (g ⋆ p) (h a₁ u₁) = h a₂ u₂
+      := p.induction (fun x _ _ q =>
+        (h x) ⋆ q
+      ) u₁ u₂ q
+
+    f ⋆ intro₂ p q = intro₂ (g ⋆ p) r
+
+  := sorry
 
 
 end SigmaPath
